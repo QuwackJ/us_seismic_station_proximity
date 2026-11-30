@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 STATE_ABBR_FIELD = 'STUSPS'
 
 RECENT_START_CUTOFF = pd.Timestamp('2020-01-01') # stations that started after this date count as recently active
-MIN_RECENT_ACTIVE_DAYS = 365.25 * 3 # recently active stations must have run for at least 3 years
+MIN_RECENT_ACTIVE_YEARS = 3 # recently active stations must have run for at least 3 years
 
 LAYER_NAMES = {
     'roads': 'gis_osm_roads_free',
@@ -108,7 +108,7 @@ def filter_active_stations(stations): # only keep stations that are currently ac
     # also including stations that have been active for 3+ years since the recent start cutoff (1/1/2020)
     alive_start = start.clip(lower=RECENT_START_CUTOFF)
     time_alive_after_2020 = (end - alive_start).dt.days / 365.25
-    long_enough_since_2020 = time_alive_after_2020 >= MIN_RECENT_ACTIVE_DAYS
+    long_enough_since_2020 = time_alive_after_2020 >= MIN_RECENT_ACTIVE_YEARS
 
     # allows stations that are either still active or recently active
     keep = still_active | long_enough_since_2020
